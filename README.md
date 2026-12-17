@@ -35,7 +35,7 @@ Discord Rich Presence permite mostrar dos capas visuales al mismo tiempo: una im
 | :--- | :--- | :--- | :--- | :--- |
 | <img src="icons_forgithub/sonicpc.png" alt="Sonic PC Icon" width="48" /> | `icons_forgithub/sonicpc.png` | `large_image` | `sonic_cd` | Imagen principal del juego cuando está activo en el menú o en pantalla general. |
 | <img src="icons_forgithub/dagarden.png" alt="Da Garden Icon" width="48" /> | `icons_forgithub/dagarden.png` | `small_image` | `da_garden` | Reemplaza la imagen principal cuando el estado cambia a Da Garden. |
-| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | `large_image` | `special_stage` | Reemplaza la imagen principal durante la fase especial (Special Stage). |
+| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | `small_image` | `special_stage` | Reemplaza la imagen principal durante la fase especial (Special Stage). |
 | <img src="icons_forgithub/past_tag.png" alt="Past Tag Icon" width="48" /> | `icons_forgithub/past_tag.png` | `small_image` | `past_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Past*. |
 | <img src="icons_forgithub/present_tag.png" alt="Present Tag Icon" width="48" /> | `icons_forgithub/present_tag.png` | `small_image` | `present_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Present*. |
 | <img src="icons_forgithub/future_tag.png" alt="Future Tag Icon" width="48" /> | `icons_forgithub/future_tag.png` | `small_image` | `future_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Future*. |
