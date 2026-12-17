@@ -10,7 +10,7 @@
 
 ---
 
-## Vista previa en Discord
+## Discord Preview
 
 | Past | Present | Future |
 | :---: | :---: | :---: |
@@ -18,64 +18,64 @@
 
 ---
 
-## Acerca del proyecto
+## About the Project
 
-Integración de **Discord Rich Presence** para **Sonic CD (RSDKv3)**, orientada a mostrar la actividad del juego en tu perfil de Discord con soporte planificado para **Linux** y **Windows**.
+**Discord Rich Presence** integration for **Sonic CD (RSDKv3)**, designed to display your in-game activity on your Discord profile with planned support for **Linux** and **Windows**.
 
-* **Linux:** El código fuente y las instrucciones de uso/compilación son **open source** (bajo licencia MIT).
-* **Windows:** Actualmente **no es open source** (se mantiene cerrado/en desarrollo por el momento; las instrucciones de Windows se publicarán cuando abra su código).
+* **Linux:** The source code and usage/build instructions are **open source** (under the MIT license).
+* **Windows:** Currently **not open source** (kept closed/in development for the time being; Windows instructions will be published once the code is opened).
 
 ---
 
-## Cómo funcionan `large_image` y `small_image`
+## How `large_image` and `small_image` Work
 
-Discord Rich Presence permite mostrar dos capas visuales al mismo tiempo: una imagen principal grande (`large_image`) y un icono secundario superpuesto en la esquina inferior derecha (`small_image`). Así se asignan los archivos de `icons_forgithub/` y sus tags en el Discord Developer Portal:
+Discord Rich Presence allows displaying two visual layers at the same time: a large main image (`large_image`) and a secondary icon overlaid in the bottom-right corner (`small_image`). Here is how the files in `icons_forgithub/` and their tags in the Discord Developer Portal are mapped:
 
-| Icono | Archivo | Campo en Discord RPC | Tag (Asset Key) | Cómo funciona |
+| Icon | File | Discord RPC Field | Tag (Asset Key) | How It Works |
 | :--- | :--- | :--- | :--- | :--- |
-| <img src="icons_forgithub/sonicpc.png" alt="Sonic PC Icon" width="48" /> | `icons_forgithub/sonicpc.png` | `large_image` | `sonic_cd` | Imagen principal del juego cuando está activo en el menú o en pantalla general. |
-| <img src="icons_forgithub/dagarden.png" alt="Da Garden Icon" width="48" /> | `icons_forgithub/dagarden.png` | `small_image` | `da_garden` | Reemplaza la imagen principal cuando el estado cambia a Da Garden. |
-| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | `small_image` | `special_stage` | Reemplaza la imagen principal durante la fase especial (Special Stage). |
-| <img src="icons_forgithub/past_tag.png" alt="Past Tag Icon" width="48" /> | `icons_forgithub/past_tag.png` | `small_image` | `past_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Past*. |
-| <img src="icons_forgithub/present_tag.png" alt="Present Tag Icon" width="48" /> | `icons_forgithub/present_tag.png` | `small_image` | `present_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Present*. |
-| <img src="icons_forgithub/future_tag.png" alt="Future Tag Icon" width="48" /> | `icons_forgithub/future_tag.png` | `small_image` | `future_tag` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Future*. |
+| <img src="icons_forgithub/sonicpc.png" alt="Sonic PC Icon" width="48" /> | `icons_forgithub/sonicpc.png` | `large_image` | `sonic_cd` | Main game image when active in the menu or general screen. |
+| <img src="icons_forgithub/dagarden.png" alt="Da Garden Icon" width="48" /> | `icons_forgithub/dagarden.png` | `small_image` | `da_garden` | Replaces the main image when the state changes to Da Garden. |
+| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | `small_image` | `special_stage` | Replaces the main image during the Special Stage. |
+| <img src="icons_forgithub/past_tag.png" alt="Past Tag Icon" width="48" /> | `icons_forgithub/past_tag.png` | `small_image` | `past_tag` | Overlays in the bottom-right corner on top of `large_image` to indicate the *Past* time period. |
+| <img src="icons_forgithub/present_tag.png" alt="Present Tag Icon" width="48" /> | `icons_forgithub/present_tag.png` | `small_image` | `present_tag` | Overlays in the bottom-right corner on top of `large_image` to indicate the *Present* time period. |
+| <img src="icons_forgithub/future_tag.png" alt="Future Tag Icon" width="48" /> | `icons_forgithub/future_tag.png` | `small_image` | `future_tag` | Overlays in the bottom-right corner on top of `large_image` to indicate the *Future* time period. |
 
-> **Nota:** Los tags que subas en el **Discord Developer Portal** (*Rich Presence → Art Assets*) deben coincidir exactamente con los que tu script envía en `large_image` y `small_image` (por ejemplo: `large_image="sonicpc"`, `small_image="future_tag"`).
+> **Note:** The tags you upload in the **Discord Developer Portal** (*Rich Presence → Art Assets*) must match exactly the ones your script sends in `large_image` and `small_image` (for example: `large_image="sonicpc"`, `small_image="future_tag"`).
 
 ---
 
-## Instrucciones Open Source (Linux)
+## Open Source Instructions (Linux)
 
-El componente de **Linux** es open source y puedes ejecutarlo o compilarlo localmente:
+The **Linux** component is open source and you can run or compile it locally:
 
-1. **Clona el repositorio:**
+1. **Clone the repository:**
    ```bash
    git clone https://github.com/soyelnyroxt/sonic-cd-richpresence.git
    cd sonic-cd-richpresence
    ```
-2. **Instala las dependencias de Python:**
+2. **Install the Python dependencies:**
    ```bash
    pip install -r requirements.txt
    ```
-   *(Si aún no tienes un `requirements.txt`, instala las librerías necesarias como `pypresence` y `psutil` con `pip install pypresence psutil`.)*
-3. **Ejecuta el script o compílalo:**
-   * Ejecutar directamente:
+   *(If you don't have a `requirements.txt` yet, install the necessary libraries such as `pypresence` and `psutil` with `pip install pypresence psutil`.)*
+3. **Run the script or compile it:**
+   * Run directly:
      ```bash
      python3 rsdk_rpc_linux.py
      ```
-   * Compilar binario con PyInstaller (opcional):
+   * Compile binary with PyInstaller (optional):
      ```bash
      pip install pyinstaller
      pyinstaller --onefile --name sonic-cd-rpc-linux rsdk_rpc_linux.py
      ```
-4. **Configura tus assets en Discord Developer Portal:**
-   * Crea o abre tu aplicación en el Discord Developer Portal y sube las imágenes de `icons_forgithub/` con los nombres clave que espere tu script.
+4. **Configure your assets in the Discord Developer Portal:**
+   * Create or open your application in the Discord Developer Portal and upload the images from `icons_forgithub/` with the key names expected by your script.
 
-> **Nota sobre Windows:** La versión de **Windows** no forma parte del código open source por ahora y permanece cerrada mientras se termina de preparar.
+> **Note about Windows:** The **Windows** version is not part of the open source code for now and remains closed while it finishes being prepared.
 
 ---
 
-## Créditos
+## Credits
 
-* Icono de Sonic CD (estilo Genesis/PC) por [I-like-Sonic-91](https://www.deviantart.com/i-like-sonic-91/art/Sonic-CD-PC-Icon-(Genesis-Style)-1004319632).
-* Proyecto y mantenimiento por **soyelnyroxt** (Nyroxt).
+* Sonic CD icon (Genesis/PC style) by [I-like-Sonic-91](https://www.deviantart.com/i-like-sonic-91/art/Sonic-CD-PC-Icon-(Genesis-Style)-1004319632).
+* Project and maintenance by **soyelnyroxt** (Nyroxt).
