@@ -19,18 +19,20 @@ Integración de **Discord Rich Presence** para **Sonic CD (RSDKv3)**, orientada 
 
 ---
 
-## Cómo funciona cada icono
+## Cómo funcionan `large_image` y `small_image`
 
-A continuación se detalla el rol de cada icono ubicado en `icons_forgithub/` dentro de la presencia de Discord:
+Discord Rich Presence permite mostrar dos capas visuales al mismo tiempo: una imagen principal grande (`large_image`) y un icono secundario superpuesto en la esquina inferior derecha (`small_image`). Así se asignan los archivos de `icons_forgithub/`:
 
-| Icono | Archivo | Cómo funciona / Cuándo se muestra |
-| :--- | :--- | :--- |
-| <img src="icons_forgithub/sonicpc.png" alt="Sonic PC Icon" width="48" /> | `icons_forgithub/sonicpc.png` | Icono principal / del juego (`large_image`) para identificar **Sonic CD (RSDKv3)** en la actividad de Discord. |
-| <img src="icons_forgithub/dagarden.png" alt="Da Garden Icon" width="48" /> | `icons_forgithub/dagarden.png` | Referencia a **Da Garden** / menú o selector de etapas / modo de juego, según el estado detectado en RSDKv3. |
-| <img src="icons_forgithub/past_tag.png" alt="Past Tag Icon" width="48" /> | `icons_forgithub/past_tag.png` | Indicador de época **Past** (Pasado) cuando el jugador se encuentra en la línea temporal del Pasado de la zona. |
-| <img src="icons_forgithub/present_tag.png" alt="Present Tag Icon" width="48" /> | `icons_forgithub/present_tag.png` | Indicador de época **Present** (Presente) cuando el jugador se encuentra en la línea temporal del Presente de la zona. |
-| <img src="icons_forgithub/future_tag.png" alt="Future Tag Icon" width="48" /> | `icons_forgithub/future_tag.png` | Indicador de época **Future** (Futuro) cuando el jugador se encuentra en la línea temporal del Futuro (Good/Bad Future). |
-| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | Indicador para **Special Stage (UFO)** cuando el jugador entra en una fase especial. |
+| Icono | Archivo | Campo en Discord RPC | Cómo funciona |
+| :--- | :--- | :--- | :--- |
+| <img src="icons_forgithub/sonicpc.png" alt="Sonic PC Icon" width="48" /> | `icons_forgithub/sonicpc.png` | `large_image` | Imagen principal del juego cuando está activo en el menú o en pantalla general. |
+| <img src="icons_forgithub/dagarden.png" alt="Da Garden Icon" width="48" /> | `icons_forgithub/dagarden.png` | `large_image` | Reemplaza la imagen principal cuando el estado cambia a Da Garden. |
+| <img src="icons_forgithub/ufo.png" alt="UFO Icon" width="48" /> | `icons_forgithub/ufo.png` | `large_image` | Reemplaza la imagen principal durante la fase especial (Special Stage). |
+| <img src="icons_forgithub/past_tag.png" alt="Past Tag Icon" width="48" /> | `icons_forgithub/past_tag.png` | `small_image` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Past*. |
+| <img src="icons_forgithub/present_tag.png" alt="Present Tag Icon" width="48" /> | `icons_forgithub/present_tag.png` | `small_image` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Present*. |
+| <img src="icons_forgithub/future_tag.png" alt="Future Tag Icon" width="48" /> | `icons_forgithub/future_tag.png` | `small_image` | Se superpone en la esquina inferior derecha sobre `large_image` para indicar la época *Future*. |
+
+> **Nota:** Los nombres de clave que subas en el **Discord Developer Portal** (*Rich Presence → Art Assets*) deben coincidir con los que tu script envía en los parámetros `large_image` y `small_image`.
 
 ---
 
