@@ -10,6 +10,14 @@
 
 ---
 
+## Vista previa en Discord
+
+| Past | Present | Future |
+| :---: | :---: | :---: |
+| <img src="icons_forgithub/pasttest.jpg" alt="Past RPC Test" width="260" /> | <img src="icons_forgithub/present_test.jpg" alt="Present RPC Test" width="260" /> | <img src="icons_forgithub/futuretest.jpg" alt="Future RPC Test" width="260" /> |
+
+---
+
 ## Acerca del proyecto
 
 Integración de **Discord Rich Presence** para **Sonic CD (RSDKv3)**, orientada a mostrar la actividad del juego en tu perfil de Discord con soporte planificado para **Linux** y **Windows**.
